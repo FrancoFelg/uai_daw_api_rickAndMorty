@@ -3,7 +3,7 @@ var prevPageLink = null;
 var currentPage = 1;
 var totalPages = 1;
 var rickAndMortyAPIURL = 'https://rickandmortyapi.com/api/character';
-var catalog = {}
+var catalog = {};
 var currentFilters = {};
 
 async function callAPI(url){
@@ -33,7 +33,8 @@ function generateCatalogUrl(baseUrl, filters) {
     return url.toString();
 }
 
-async function renderCatalog(filters) {
+async function renderCatalog(filters = {}) {
+    currentFilters = filters;
     var finalUrl = generateCatalogUrl(rickAndMortyAPIURL, filters);
     
     try {
@@ -49,6 +50,8 @@ async function renderCatalog(filters) {
         currentPage = pageParam ? parseInt(pageParam) : 1;
         var catalogContainer = document.getElementById("catalog-container");
         var htmlCards = "";
+
+        console.log(data)
 
         data.results.forEach(character => {
             htmlCards += `
@@ -75,9 +78,11 @@ async function renderCatalog(filters) {
 function renderPaginator() {
     var paginatorContainer = document.getElementById("catalog-paginator");
 
-    var catalogIsNull = !catalog && !catalog.results;
+    var catalogIsNull = !catalog || !catalog.results;
+    if (catalogIsNull) return;
+    
     var catalogDoesntHaveResults = catalog.results.length === 0;
-    if ( catalogIsNull || catalogDoesntHaveResults) {
+    if (catalogDoesntHaveResults) {
         paginatorContainer.style.display = "none";
         return;
     }
@@ -86,9 +91,9 @@ function renderPaginator() {
     paginatorContainer.innerHTML = "";
 
     var isPageSuperiorToOne = currentPage > 1; 
-    if (isPageSuperiorToOne) {
+    if (currentPage > 2) {
         var btnFirst = document.createElement("div");
-        btnFirst.textContent = "Principio";
+        btnFirst.textContent = 1;
         btnFirst.addEventListener("click", () => goToPage(1));
         paginatorContainer.appendChild(btnFirst);
     }
@@ -113,9 +118,9 @@ function renderPaginator() {
         paginatorContainer.appendChild(btnNext);
     }
 
-    if (isCurrentPageNotLastOne) {
+    if (currentPage < totalPages - 1) {
         var btnLast = document.createElement("div");
-        btnLast.textContent = "Fin";
+        btnLast.textContent = totalPages;
         btnLast.addEventListener("click", () => goToPage(totalPages));
         paginatorContainer.appendChild(btnLast);
     }
@@ -126,4 +131,30 @@ function goToPage(targetPage) {
     renderCatalog(currentFilters);
 }
 
-renderCatalog({ name: "", status: [], gender: "" });
+function handleSearch() {
+    const form = document.getElementById("search-form");
+    
+    const formData = new FormData(form);
+    const filters = {};
+
+    formData.forEach((value, key) => {filters[key] = value.trim();});
+
+    filters.page = 1;
+    console.log("Filtros generados desde el formulario:", filters);
+    
+    renderCatalog(filters);
+}
+
+var searchButton = document.getElementById("search-button");
+var searchForm = document.getElementById("search-form");
+
+searchButton.addEventListener("click", () => {
+    handleSearch();
+});
+
+searchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    handleSearch();
+});
+
+renderCatalog();
