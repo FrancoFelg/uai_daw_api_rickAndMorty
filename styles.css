@@ -174,3 +174,123 @@ main {
 #footer a:hover {
     text-decoration: underline;
 }
+
+#searcher-container {
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+#search-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    align-items: end;
+}
+#search-form input,
+#search-form select {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    background-color: #ffffff;
+    color: #222222;
+    outline: none;
+    font-family: inherit;
+    height: 36px;
+}
+
+#search-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 11px;
+    padding-right: 2rem;
+    cursor: pointer;
+}
+
+#search-form input:focus,
+#search-form select:focus {
+    border-color: #111111;
+}
+
+#search-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    background-color: #111111;
+    color: #ffffff;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: center;
+    height: 36px;
+}
+
+#search-button:hover {
+    background-color: #333333;
+}
+
+#notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 320px;
+    width: calc(100% - 40px); /* Adaptable a pantallas móviles */
+}
+
+.notification-item {
+    padding: 1rem 1.25rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    border-radius: 3px;
+    background-color: #ffffff;
+    color: #222222;
+    border: 1px solid #e5e5e5;
+    /* Aplicamos un borde izquierdo grueso de color plano según el tipo */
+    border-left: 4px solid #cccccc; 
+}
+
+/* Variaciones de color puramente planas y legibles */
+.notification-item.success {
+    border-left-color: #2e7d32;
+    background-color: #f4faf4;
+}
+
+.notification-item.error {
+    border-left-color: #d32f2f;
+    background-color: #fdf5f5;
+}
+
+.notification-item.warning {
+    border-left-color: #ed6c02;
+    background-color: #fffaf4;
+}
+
+.notification-item.info {
+    border-left-color: #0288d1;
+    background-color: #f4faff;
+}
+
+/* Estilos internos por si metes HTML dentro de la notificación */
+.notification-item strong {
+    font-weight: 600;
+    color: #111111;
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
+.notification-item a {
+    color: inherit;
+    text-decoration: underline;
+}

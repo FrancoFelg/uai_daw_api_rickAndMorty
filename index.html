@@ -23,24 +23,34 @@
 
                 <div>
                     <label for="status">Estatus:</label>
-                    <input type="text" name="status" id="status">
+                    <select name="status" id="status">
+                        <option value="">Cualquiera</option>
+                        <option value="alive">Vivo</option>
+                        <option value="dead">Muerto</option>
+                        <option value="unknown">Desconocido</option>
+                    </select>
                 </div>
 
                 <div>
                     <label for="species">Especies:</label>
-                    <input type="text" name="species" id="species">
+                    <input type="text" name="species" id="species" placeholder="Ej: Human, Alien...">
                 </div>
 
                 <div>
                     <label for="type">Tipo:</label>
-                    <input type="text" name="type" id="type">
+                    <input type="text" name="type" id="type" placeholder="Ej: Parasite, Super Mutant...">
                 </div>
 
                 <div>
                     <label for="gender">Género:</label>
-                    <input type="text" name="gender" id="gender">
+                    <select name="gender" id="gender">
+                        <option value="">Cualquiera</option>
+                        <option value="female">Femenino</option>
+                        <option value="male">Masculino</option>
+                        <option value="genderless">Sin género</option>
+                        <option value="unknown">Desconocido</option>
+                    </select>
                 </div>
-
 
                 <button id="search-button" type="button">Buscar</button>
             </form>

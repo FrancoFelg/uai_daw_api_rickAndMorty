@@ -5,11 +5,32 @@ var totalPages = 1;
 var rickAndMortyAPIURL = 'https://rickandmortyapi.com/api/character';
 var catalog = {};
 var currentFilters = {};
+var paginatorContainer = document.getElementById("catalog-paginator");
+var userSearched = false;
+var toastrSecondsShowed = 5;
 
 async function callAPI(url){
-    var response = await fetch(url);
-    var data = await response.json();
-    return data;
+    try {
+        var response = await fetch(url);
+        var data = await response.json();
+        
+        if (response.status === 404) {
+            return { 
+                info: { pages: 0, next: null, prev: null }, 
+                results: [] 
+            };
+            
+        }
+        
+        // un 500 del servidor, un 403
+        if (!response.ok) {
+            throw new Error(data.error || `Error del servidor: ${response.status}`);
+        }
+        
+        return data;
+    } catch (error) {
+        throw error;
+    }
 }
 
 function generateCatalogUrl(baseUrl, filters) {
@@ -38,12 +59,24 @@ async function renderCatalog(filters = {}) {
     var finalUrl = generateCatalogUrl(rickAndMortyAPIURL, filters);
     
     try {
-        var data = await callAPI(finalUrl); 
+        
 
+        var data = await callAPI(finalUrl); 
+        
         catalog = data;
         nextPageLink = data.info.next;
         prevPageLink = data.info.prev;
         totalPages = data.info.pages;
+
+        var catalogEmpty = catalog.results.length == 0;
+        debugger
+        if(catalogEmpty && userSearched){
+            
+            var typeAlert = "error";
+            var errorMessage = "El catálogo ha llegado vacío. Intente cambiando los filtros enviados.";
+            showNotification(typeAlert, errorMessage, toastrSecondsShowed);
+            return;
+        }
         
         var urlObj = new URL(finalUrl);
         var pageParam = urlObj.searchParams.get("page");
@@ -70,13 +103,29 @@ async function renderCatalog(filters = {}) {
         catalogContainer.innerHTML = htmlCards;
         renderPaginator();
     } catch (error) {
-        console.error("Error al obtener los datos de la API:", error);
-        document.getElementById("catalog-paginator").style.style.display = "none";
+        console.error("Error capturado en la petición:", error.message);
+        catalog = {};
+        paginatorContainer.style.display = "none";
+
+        if (error.message === "There is nothing here") {
+            catalogContainer.innerHTML = `
+                <div class="error-message-container">
+                    <p>No se encontraron personajes que coincidan con esos filtros.</p>
+                </div>
+            `;
+        } else {
+            catalogContainer.innerHTML = `
+                <div class="error-message-container critical">
+                    <p>Ocurrió un problema al conectar con el servidor.</p>
+                    <small>Detalle: ${error.message}</small>
+                </div>
+            `;
+        }
     }
 }
 
 function renderPaginator() {
-    var paginatorContainer = document.getElementById("catalog-paginator");
+    paginatorContainer = document.getElementById("catalog-paginator");
 
     var catalogIsNull = !catalog || !catalog.results;
     if (catalogIsNull) return;
@@ -132,6 +181,7 @@ function goToPage(targetPage) {
 }
 
 function handleSearch() {
+    userSearched = true;
     const form = document.getElementById("search-form");
     
     const formData = new FormData(form);
@@ -143,6 +193,27 @@ function handleSearch() {
     console.log("Filtros generados desde el formulario:", filters);
     
     renderCatalog(filters);
+}
+
+function showNotification(type, htmlContent, durationSeconds = toastrSecondsShowed) {
+    let container = document.getElementById("notification-container");
+    if (!container) {
+        container = document.createElement("div");
+        container.id = "notification-container";
+        document.body.appendChild(container);
+    }
+    const notification = document.createElement("div");
+    notification.className = `notification-item ${type}`;
+    
+    notification.innerHTML = htmlContent;
+    container.appendChild(notification);
+
+    setTimeout(() => {
+        notification.remove();
+        if (container.children.length === 0) {
+            container.remove();
+        }
+    }, durationSeconds * 1000);
 }
 
 var searchButton = document.getElementById("search-button");
@@ -158,3 +229,6 @@ searchForm.addEventListener("submit", (event) => {
 });
 
 renderCatalog();
+var typeAlert = "error";
+            var errorMessage = "El catálogo ha llegado vacío. Intente cambiando los filtros enviados.";
+            showNotification(typeAlert, errorMessage, toastrSecondsShowed);
