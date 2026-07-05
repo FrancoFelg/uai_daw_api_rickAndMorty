@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick And Morty API</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header id="header">
+        <h1 id="title">Buscador de personajes de Rick and Morty</h1>
+    </header>
+
+    <main id="main">
+        <div id="searcher-container">
+            <form id="search-form">
+                <div>
+                    <label for="name">Nombre:</label>
+                    <input type="text" name="name" id="name">
+                </div>
+
+                <div>
+                    <label for="status">Estatus:</label>
+                    <input type="text" name="status" id="status">
+                </div>
+
+                <div>
+                    <label for="species">Especies:</label>
+                    <input type="text" name="species" id="species">
+                </div>
+
+                <div>
+                    <label for="type">Tipo:</label>
+                    <input type="text" name="type" id="type">
+                </div>
+
+                <div>
+                    <label for="gender">Género:</label>
+                    <input type="text" name="gender" id="gender">
+                </div>
+
+
+                <button id="search-button" type="button">Buscar</button>
+            </form>
+        </div>
+
+        <div id="catalog-container">
+            <div class="catalog-element">
+                <img class="catalog-element-image">
+                <div class="catalog-element-data">
+                    <p class="name"></p>
+                    <p class="status"></p>
+                    <p class="species"></p>
+                    <p class="type"></p>
+                    <p class="gender"></p>
+                </div>
+            </div>
+        </div>
+        <div id="catalog-paginator">
+            <div>Principio</div>
+            <div>Actual-1</div>
+            <div>Actual</div>
+            <div>Actual+1</div>
+            <div>Fin</div>
+        </div>
+
+    </main>
+
+    <footer id="footer">
+        <p>Link al repo en <a href="#">Github</a></p>
+        <p>Made by: <span id="author"></span></p>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+
+</html>
