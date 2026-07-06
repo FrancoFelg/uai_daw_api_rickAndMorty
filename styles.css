@@ -246,7 +246,7 @@ main {
     flex-direction: column;
     gap: 10px;
     max-width: 320px;
-    width: calc(100% - 40px); /* Adaptable a pantallas móviles */
+    width: calc(100% - 40px);
 }
 
 .notification-item {
@@ -257,11 +257,9 @@ main {
     background-color: #ffffff;
     color: #222222;
     border: 1px solid #e5e5e5;
-    /* Aplicamos un borde izquierdo grueso de color plano según el tipo */
     border-left: 4px solid #cccccc; 
 }
 
-/* Variaciones de color puramente planas y legibles */
 .notification-item.success {
     border-left-color: #2e7d32;
     background-color: #f4faf4;
@@ -281,8 +279,6 @@ main {
     border-left-color: #0288d1;
     background-color: #f4faff;
 }
-
-/* Estilos internos por si metes HTML dentro de la notificación */
 .notification-item strong {
     font-weight: 600;
     color: #111111;
@@ -293,4 +289,15 @@ main {
 .notification-item a {
     color: inherit;
     text-decoration: underline;
+}
+
+.catalog-empty-text {
+    grid-column: 1 / -1; 
+    
+    text-align: center;
+    color: #8c8c8c;
+    font-size: 1.1rem;
+    padding: 4rem 1rem;
+    font-weight: 400;
+    width: 100%;
 }

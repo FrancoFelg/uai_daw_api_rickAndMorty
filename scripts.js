@@ -24,12 +24,20 @@ async function callAPI(url){
         
         // un 500 del servidor, un 403
         if (!response.ok) {
-            throw new Error(data.error || `Error del servidor: ${response.status}`);
+            var typeAlert = "error";
+            var errorMessage = data.error || `Error del servidor: ${response.status}`;
+            catalogContainer.innerHTML = `<p class="catalog-empty-text">Ocurrió un error en la carga de elementos</p>`;
+            showNotification(typeAlert, errorMessage, toastrSecondsShowed);
+            return;
         }
         
         return data;
     } catch (error) {
-        throw error;
+        var typeAlert = "error";
+        var errorMessage = data.error || `Error del servidor: ${response.status}`;
+        catalogContainer.innerHTML = `<p class="catalog-empty-text">Ocurrió un error en la carga de elementos</p>`;
+        showNotification(typeAlert, errorMessage, toastrSecondsShowed);
+        return;
     }
 }
 
@@ -59,8 +67,6 @@ async function renderCatalog(filters = {}) {
     var finalUrl = generateCatalogUrl(rickAndMortyAPIURL, filters);
     
     try {
-        
-
         var data = await callAPI(finalUrl); 
         
         catalog = data;
@@ -69,19 +75,23 @@ async function renderCatalog(filters = {}) {
         totalPages = data.info.pages;
 
         var catalogEmpty = catalog.results.length == 0;
-        debugger
+        var catalogContainer = document.getElementById("catalog-container");
+        
         if(catalogEmpty && userSearched){
-            
             var typeAlert = "error";
             var errorMessage = "El catálogo ha llegado vacío. Intente cambiando los filtros enviados.";
+            catalogContainer.innerHTML = `<p class="catalog-empty-text">No se encontraron personajes que coincidan con la búsqueda.</p>`;
             showNotification(typeAlert, errorMessage, toastrSecondsShowed);
+            paginatorContainer.innerHTML = "";
             return;
+        }else{
+            catalogContainer.innerHTML = "";
         }
         
         var urlObj = new URL(finalUrl);
         var pageParam = urlObj.searchParams.get("page");
         currentPage = pageParam ? parseInt(pageParam) : 1;
-        var catalogContainer = document.getElementById("catalog-container");
+        
         var htmlCards = "";
 
         console.log(data)
@@ -100,10 +110,24 @@ async function renderCatalog(filters = {}) {
                 </div>
             `;
         });
+
+        var resultsCount = data.info.count;
+        var typeAlert = "success";
+        var message = "";
+        if(resultsCount != 1) message = "Se encontraron "+resultsCount+" resultados";
+        else message = "Se encontró "+resultsCount+" resultado";
+
+        catalogContainer.innerHTML = `<p class="catalog-empty-text">No se encontraron personajes que coincidan con la búsqueda.</p>`;
+        showNotification(typeAlert, message, toastrSecondsShowed);
+
         catalogContainer.innerHTML = htmlCards;
         renderPaginator();
     } catch (error) {
-        console.error("Error capturado en la petición:", error.message);
+        var typeAlert = "error";
+        var errorMessage = ("Error capturado en la petición:", error.message);
+        catalogContainer.innerHTML = `<p class="catalog-empty-text">Ocurrió un error en la carga de elementos</p>`;
+        showNotification(typeAlert, errorMessage, toastrSecondsShowed);
+
         catalog = {};
         paginatorContainer.style.display = "none";
 
@@ -121,6 +145,8 @@ async function renderCatalog(filters = {}) {
                 </div>
             `;
         }
+        
+        return;
     }
 }
 
@@ -182,27 +208,25 @@ function goToPage(targetPage) {
 
 function handleSearch() {
     userSearched = true;
-    const form = document.getElementById("search-form");
+    var form = document.getElementById("search-form");
     
-    const formData = new FormData(form);
-    const filters = {};
+    var formData = new FormData(form);
+    var filters = {};
 
     formData.forEach((value, key) => {filters[key] = value.trim();});
 
     filters.page = 1;
-    console.log("Filtros generados desde el formulario:", filters);
-    
     renderCatalog(filters);
 }
 
 function showNotification(type, htmlContent, durationSeconds = toastrSecondsShowed) {
-    let container = document.getElementById("notification-container");
+    var container = document.getElementById("notification-container");
     if (!container) {
         container = document.createElement("div");
         container.id = "notification-container";
         document.body.appendChild(container);
     }
-    const notification = document.createElement("div");
+    var notification = document.createElement("div");
     notification.className = `notification-item ${type}`;
     
     notification.innerHTML = htmlContent;
@@ -229,6 +253,3 @@ searchForm.addEventListener("submit", (event) => {
 });
 
 renderCatalog();
-var typeAlert = "error";
-            var errorMessage = "El catálogo ha llegado vacío. Intente cambiando los filtros enviados.";
-            showNotification(typeAlert, errorMessage, toastrSecondsShowed);
